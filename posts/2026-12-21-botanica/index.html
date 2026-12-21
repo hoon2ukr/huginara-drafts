@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>발행 대기 원고 · 보타니카+코 뱀부힐스 | 후기나라 원고 게시판</title>
+<style>
+  :root {
+    --green-900: #0b4f3f;
+    --green-700: #11795c;
+    --green-50: #f2f9f5;
+    --line: #d9e7e0;
+    --ink: #1d2b27;
+    --sub: #5a6b65;
+    --bg: #f4f8f6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 18px 0 8px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .back-link {
+    color: var(--green-700);
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .board-name { font-size: 12.5px; color: var(--sub); }
+
+  /* ── 발행 도구 (복사 대상에서 제외) ───────────────────────────── */
+  .tools {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px 22px;
+    margin: 8px 0 18px;
+    box-shadow: 0 1px 2px rgba(11, 79, 63, 0.04), 0 6px 18px rgba(11, 79, 63, 0.04);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .tools h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--green-900);
+    letter-spacing: -0.01em;
+  }
+  .tools .tools-desc { margin: 0 0 10px; font-size: 13px; color: var(--sub); }
+
+  .steps {
+    margin: 0 0 6px;
+    padding: 10px 14px 10px 32px;
+    background: var(--green-50);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #34473f;
+  }
+  .steps li { margin: 2px 0; }
+  .steps b { color: var(--green-900); }
+
+  .tool { padding: 13px 0; border-bottom: 1px solid #edf4f0; }
+  .tool:last-of-type { border-bottom: none; }
+  .tool-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .label { font-size: 13px; font-weight: 700; color: var(--green-700); }
+  .label .badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #dcefe6;
+    color: var(--green-900);
+    font-size: 11.5px;
+    vertical-align: 1px;
+  }
+  .label .muted { font-weight: 400; color: var(--sub); }
+  .value { font-size: 15px; line-height: 1.65; color: var(--ink); }
+  .value.title-main { font-size: 16px; font-weight: 700; color: var(--green-900); }
+
+  .copy-btn {
+    flex: none;
+    padding: 6px 13px;
+    border: 1px solid #b9d7ca;
+    border-radius: 8px;
+    background: var(--green-50);
+    color: var(--green-900);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .copy-btn:hover { background: #dcefe6; }
+  .copy-btn.copied {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: #ffffff;
+  }
+  .copy-btn:focus-visible, .primary-btn:focus-visible { outline: 3px solid #86c9ae; outline-offset: 2px; }
+
+  .value.hashtags { line-height: 1.4; }
+  .value.hashtags .chip {
+    display: inline-block;
+    margin: 3px 4px 3px 0;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--green-50);
+    color: var(--green-900);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .action { margin-top: 4px; padding-top: 14px; border-top: 1px dashed #cfe0d8; }
+  .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green-700);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .primary-btn:hover { background: var(--green-900); }
+  .primary-btn.copied { background: #0b4f3f; }
+  .action-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--sub); }
+
+  /* ── 본문 복사 영역 ─────────────────────────────────────────── */
+  .sheet-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin: 0 2px 8px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .sheet-label b { font-size: 15px; color: var(--green-900); }
+  .sheet-label span { font-size: 12.5px; color: var(--sub); }
+
+  .sheet {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 26px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 2px rgba(11, 79, 63, 0.04), 0 6px 18px rgba(11, 79, 63, 0.04);
+  }
+  #article-body img { max-width: 100%; height: auto; }
+  #article-body a { word-break: break-all; }
+
+  .page-foot {
+    padding: 4px 0 28px;
+    font-size: 12.5px;
+    color: #6b7d76;
+  }
+  .page-foot a { color: var(--green-700); text-decoration: none; font-weight: 700; }
+  .page-foot a:hover { text-decoration: underline; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: rgba(11, 79, 63, 0.95);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 600px) {
+    .tools { padding: 16px 14px 16px; }
+    .sheet { padding: 18px 14px 18px; border-radius: 14px; }
+    .primary-btn { font-size: 15.5px; padding: 14px 14px; }
+    .value.title-main { font-size: 15.5px; }
+    .steps { padding: 10px 12px 10px 28px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="page-head">
+    <a class="back-link" href="../../">← 원고 게시판 목록</a>
+    <span class="board-name">후기나라 발행 대기 원고 · 2026-12-21 (월)</span>
+  </header>
+
+  <section class="tools" aria-label="발행 정보와 복사 도구">
+    <h2>발행 정보 · 복사 도구</h2>
+    <p class="tools-desc">이 영역은 드래그해도 복사되지 않습니다. 아래 복사 버튼으로 필요한 값만 복사하세요.</p>
+
+    <ol class="steps">
+      <li><b>권장 제목</b>을 복사해 네이버 블로그 <b>제목 칸</b>에 붙여넣습니다.</li>
+      <li><b>📋 본문(글+사진) 전체 복사</b> 버튼을 누르고 스마트에디터 <b>본문</b>에 붙여넣습니다. (사진 3장 포함)</li>
+      <li><b>해시태그 10개</b>를 복사해 <b>태그 칸</b>에 붙여넣습니다.</li>
+    </ol>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">권장 제목 <span class="badge">후보 1</span></span>
+        <button type="button" class="copy-btn" data-copy-target="title-1">복사</button>
+      </div>
+      <div class="value title-main" id="title-1">쿠알라룸푸르 보타니카+코 뱀부힐스 솔직 후기 | 분위기 5점·음식 3.5점, 그래도 또 가고 싶은 초록빛 온실 (평일 웨이팅·주차·메뉴 가격)</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">후보 제목 2</span>
+        <button type="button" class="copy-btn" data-copy-target="title-2">복사</button>
+      </div>
+      <div class="value" id="title-2">KL 보타니카+코 뱀부힐스 | 분위기만으로 재방문하는 유리온실 레스토랑, 2026 크리스마스 메뉴까지</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">후보 제목 3</span>
+        <button type="button" class="copy-btn" data-copy-target="title-3">복사</button>
+      </div>
+      <div class="value" id="title-3">보타니카+코 뱀부힐스 방문기 | 분위기 5/5·음식 3.5/5, 주차·웨이팅·KLCC에서 가는 길 총정리</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">권장 카테고리</span>
+        <button type="button" class="copy-btn" data-copy-target="category">복사</button>
+      </div>
+      <div class="value" id="category">몰디브·동남아 여행 후기 (또는 내돈내산 생활·AI·테크 리뷰)</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">해시태그 10개</span>
+        <button type="button" class="copy-btn" data-copy-target="hashtags">복사</button>
+      </div>
+      <div class="value hashtags" id="hashtags" data-copy-text="#쿠알라룸푸르맛집 #KL맛집 #보타니카앤코 #BotanicaCo #뱀부힐스 #BambooHills #쿠알라룸푸르카페 #KL브런치 #말레이시아여행 #쿠알라룸푸르여행">
+        <span class="chip">#쿠알라룸푸르맛집</span>
+        <span class="chip">#KL맛집</span>
+        <span class="chip">#보타니카앤코</span>
+        <span class="chip">#BotanicaCo</span>
+        <span class="chip">#뱀부힐스</span>
+        <span class="chip">#BambooHills</span>
+        <span class="chip">#쿠알라룸푸르카페</span>
+        <span class="chip">#KL브런치</span>
+        <span class="chip">#말레이시아여행</span>
+        <span class="chip">#쿠알라룸푸르여행</span>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">메타 설명 <span class="muted">(네이버 검색 소개글용)</span></span>
+        <button type="button" class="copy-btn" data-copy-target="meta-desc">복사</button>
+      </div>
+      <div class="value" id="meta-desc">쿠알라룸푸르 뱀부힐스의 보타니카+코(Botanica+Co at Bamboo Hills)를 2026년 12월 21일 평일 점심에 다녀온 솔직 후기. 분위기 5/5·음식 3.5/5, 웨이팅·주차·서비스, 로스트 터키(RM78)·리가토니(RM40)·플리어파트 브레드(RM28)와 크리스마스 스페셜 메뉴, KLCC에서 가는 길까지 정리했습니다.</div>
+    </div>
+
+    <div class="action">
+      <button type="button" id="copy-body-btn" class="primary-btn">📋 본문(글+사진) 전체 복사</button>
+      <p class="action-hint">제목·정보 박스·본문·표 4개·사진 3장이 한 번에 복사됩니다. 사진은 게시판 서버 주소(절대 URL)로 들어 있어 스마트에디터에 붙여넣을 때 그대로 따라옵니다. 직접 마우스로 드래그해서 복사해도 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="sheet-label">
+    <b>본문 복사 영역</b>
+    <span>여기를 직접 드래그해 복사하거나, 위의 “본문 전체 복사” 버튼을 누르세요.</span>
+  </div>
+
+  <main class="sheet">
+    <article id="article-body">
+<div style="max-width:780px;margin:0 auto;font-family:'Apple SD Gothic Neo','맑은 고딕',sans-serif;color:#222222;font-size:16px;line-height:1.9;">
+
+<h2 style="font-size:23px;line-height:1.45;color:#0b4f3f;margin:6px 0 14px;">쿠알라룸푸르 보타니카+코 뱀부힐스 솔직 후기 | 분위기 5점·음식 3.5점, 그래도 또 가고 싶은 초록빛 온실 (평일 웨이팅·주차·메뉴 가격)</h2>
+
+<div style="background:#f2f9f5;border:1px solid #d6e8df;border-left:4px solid #11795c;border-radius:8px;padding:16px 18px;margin:20px 0;"><p style="margin:0;font-size:15px;color:#0b4f3f;">후기나라 · 2026년 12월 21일(월) 점심 방문 · Google Maps 장소 정보(평점 4.5★ · 리뷰 3,342개), Botanica+Co 공식 메뉴 PDF(2026-12-21 확인) 기준 · 영수증 미보관</p></div>
+
+<img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-21-botanica/photo_01_roast_turkey_glasshouse.jpg" alt="보타니카+코 뱀부힐스 로스트 터키 접시와 창밖으로 보이는 초록 정원" style="max-width:100%;height:auto;border-radius:8px;margin:16px 0;display:block;">
+
+<p style="margin:12px 0;">12월의 월요일 점심, 쿠알라룸푸르 북서쪽 뱀부힐스(Bamboo Hills)에 있는 <b>보타니카+코 앳 뱀부힐스(Botanica+Co at Bamboo Hills)</b>에 다녀왔습니다.</p>
+
+<p style="margin:12px 0;">한 줄로 먼저 말하면 이렇습니다. <b>분위기는 5점 만점, 음식은 3.5점. 서비스는 친절했고, 평일이라 웨이팅은 없었고, 주차는 가까워서 편했습니다.</b> 다시 방문할 의사도 있습니다. 정확히 말하면 <b>분위기만으로도 다시 갈 의사</b>가 있다는 쪽입니다.</p>
+
+<p style="margin:12px 0;">음식이 아쉽다는 뜻은 아닙니다. 다만 이 집은 '맛'보다 '공간'이 주인공인 식당이라, 솔직한 점수를 먼저 적어 두는 게 글을 읽는 분께 더 도움이 될 것 같았습니다. 사진 세 장과 함께 자세히 풀어 보겠습니다.</p>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">한눈에 보는 요약</h2>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;">
+<tbody>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:22%;">항목</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">내용</th>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가게</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">Botanica+Co at Bamboo Hills (보타니카+코 뱀부힐스)</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">주소</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">P-09, Taman Bukit Bambu, Off Lebuhraya Duta–Ulu Kelang (DUKE), Taman Bamboo, 51200 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">전화</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">+60 12-623 3175</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">공식 웹사이트</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><a href="https://www.botanica.com.my/bamboohills/" style="color:#11795c;text-decoration:underline;">https://www.botanica.com.my/bamboohills/</a></td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">구글 지도</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><a href="https://maps.google.com/?cid=15640643937077842907" style="color:#11795c;text-decoration:underline;">https://maps.google.com/?cid=15640643937077842907</a><br /><a href="https://maps.app.goo.gl/sit411AbMS7gic5o6?g_st=akt" style="color:#11795c;text-decoration:underline;">https://maps.app.goo.gl/sit411AbMS7gic5o6?g_st=akt</a></td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">영업시간</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">월~금 11:30–22:00 · 토~일 10:00–22:00 (2026-12-21 Google Maps 확인)</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">구글 평점</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">4.5점 / 리뷰 3,342개 (2026-12-21 확인)</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">KLCC에서</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">자동차 약 27분(9.2km, 톨도로) · 대중교통 약 32분(푸트라자야 라인 퍼시아란 KLCC → 켄토멘, 7정거장 + 도보)</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">방문 요일</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">월요일 점심 — <b>웨이팅 없음</b></td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">주차</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가까이 있어서 편함</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">서비스</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">친절</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">솔직 점수</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>분위기 5/5 · 음식 3.5/5</b></td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">재방문 의사</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>있음 — 분위기만으로도 재방문 의사 있음</b></td>
+</tr>
+</tbody></table></div>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">1. 분위기 5/5 — 초록이 식당 안으로 들어오는 곳</h2>
+
+<p style="margin:8px 0;font-size:14px;color:#6b7a74;">※ 위의 사진 1 참고</p>
+
+<p style="margin:12px 0;">보타니카+코 뱀부힐스의 첫인상은 음식이 아니라 <b>초록</b>입니다. 자리에서 시선을 들면 통유리창 너머로 정원이 그대로 펼쳐지고, 창 바로 앞에는 나무 데크와 야외 테이블, 그 뒤로 잔디와 나무들이 층층이 이어집니다. 실내 테이블에도 유리병에 꽂힌 잎 하나가 올라와 있고, 식탁 매트에는 식물 라인 일러스트가 인쇄되어 있습니다. 접시는 부드러운 크림색 세라믹입니다.</p>
+
+<p style="margin:12px 0;">'자연 친화적인 분위기'라는 말이 어디서나 쓰이는 표현이긴 하지만, 이 집에서는 말 그대로입니다. 정원이 창밖 장식이 아니라 <b>식당의 일부</b>처럼 느껴집니다. 햇빛이 초록빛으로 들어오고, 공간은 조용하고 밝습니다. 화려한 샹들리에나 시끄러운 음악보다, 그냥 앉아서 창밖을 보는 동안 시간이 천천히 가는 방입니다.</p>
+
+<p style="margin:12px 0;">월요일 점심에 간 덕분에 자리도 여유로웠습니다. <b>웨이팅은 전혀 없었고</b>, 테이블을 기다리게 하는 눈치도 없었습니다. 토요일·일요일은 오전 10시에 문을 열고(평일은 11시 30분), 주말까지 이렇게 한가하다고는 장담할 수 없으니 — 같은 여유를 원한다면 평일 점심이 가장 확실합니다.</p>
+
+<p style="margin:12px 0;">분위기 점수는 <b>5점 만점에 5점</b>입니다. 망설임 없이 만점을 준 몇 안 되는 식당입니다.</p>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">2. 음식 3.5/5 — 사진으로 본 세 접시와 공식 메뉴판</h2>
+
+<p style="margin:12px 0;">먼저 솔직하게 밝혀 둘 점이 있습니다. <b>이번 방문 때 영수증을 따로 남기지 않아서, 실제 결제 총액은 확인하지 못했습니다.</b> 아래 메뉴 이름과 가격은 Botanica+Co 공식 홈페이지의 뱀부힐스 메뉴 PDF(2026-12-21 확인)에 적힌 것이고, 사진을 눈으로 대조해 가장 맞는 메뉴라고 판단한 것입니다. 메뉴판에는 "모든 가격은 RM 기준, 6% SST 포함"이라고 적혀 있습니다.</p>
+
+<img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-21-botanica/photo_02_rigatoni_alla_sorrentina.jpg" alt="리가토니 알라 소렌티나 — 토마토 소스 리가토니에 모차렐라 치즈, 파마산, 파슬리를 올린 접시" style="max-width:100%;height:auto;border-radius:8px;margin:16px 0;display:block;">
+
+<p style="margin:12px 0;">첫 번째 접시는 토마토 소스에 버무린 리가토니였습니다. 하얀 생모차렐라 치즈가 뜨거운 파스타에 녹아 들고, 그 위에 파마산을 가늘게 눈처럼 뿌리고 파슬리 잎을 올렸습니다. 공식 올데이 메뉴의 <b>리가토니 알라 소렌티나(Rigatoni Alla Sorrentina)</b>와 일치합니다. 메뉴 설명은 "리가토니, 직접 만든 포모도로 소스, 헤이즐룸 체리 토마토, 마늘, 이탈리안 파슬리, 버팔로 모차렐라 &amp; 파마산"이고, <b>메뉴판 가격은 RM40</b>입니다. 신메뉴(NEW) 표시가 붙어 있는 메뉴 중 하나입니다.</p>
+
+<img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-21-botanica/photo_03_rosemary_pull_apart_bread.jpg" alt="로즈메리 & 치즈 플리어파트 브레드 — 나무 보드에 올라온 빵" style="max-width:100%;height:auto;border-radius:8px;margin:16px 0;display:block;">
+
+<p style="margin:12px 0;">두 번째는 이 계절에 가장 어울리는 접시였습니다. 둥근 빵을 꽃잎처럼 갈라 구워 그 사이에 녹인 치즈를 채우고, 말린 크랜베리와 로즈메리 가지를 곳곳에 박은 뒤 작은 컵에 담긴 소스와 함께 냈습니다. 2026년 크리스마스 스페셜 메뉴의 스타터에 있는 <b>로즈메리 &amp; 치즈 플리어파트 브레드(Rosemary &amp; Cheese Pull-Apart Bread)</b>입니다. 공식 설명은 "직접 만든 콘브레드, 크랜베리 잼, 체다 치즈, 슈레디드 모차렐라, 순수 꿀"이고 <b>가격은 RM28</b>. 테이크아웃 카탈로그에는 3~4인용으로 적혀 있으니, 스타터로 주문해 나눠 먹기 좋은 양입니다.</p>
+
+<p style="margin:12px 0;">그리고 사진 1에 나온 접시가 <b>로스트 터키 위드 오렌지 크랜베리 &amp; 기블릿 소스(Roasted Turkey with Orange Cranberry &amp; Giblet Sauce)</b>입니다. 크랜베리 소스를 입힌 슬라이스 로스트 터키에 그레이비, 브뤼셀 스프라우트, 아기 감자, 버터를 바른 밤, 로즈메리와 타임 가지가 올라갑니다. 2026년 크리스마스 스페셜 다이닝 메뉴의 메인에 있으며 <b>가격은 RM78</b>입니다.</p>
+
+<p style="margin:12px 0;">세 접시를 메뉴판 가격대로 계산하면 RM146(40 + 28 + 78)입니다. 다만 이건 <b>메뉴판 산수일 뿐, 실제 계산서 금액은 아닙니다</b> — 영수증을 남기지 않았고, 음료나 다른 접시가 더 있었다면 달라질 수 있습니다.</p>
+
+<div style="background:#f2f9f5;border:1px solid #d6e8df;border-left:4px solid #11795c;border-radius:8px;padding:16px 18px;margin:20px 0;"><p style="margin:0 0 8px;font-size:15px;color:#0b4f3f;"><b>사진에 담긴 세 접시 — 공식 메뉴판 기준</b></p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:14px;"><tbody><tr><th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">본문 사진</th><th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">메뉴 (공식 메뉴판 이름)</th><th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:right;color:#0b4f3f;font-size:14px;">가격 (RM)</th></tr><tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">사진 1</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">로스트 터키 위드 오렌지 크랜베리 &amp; 기블릿 소스</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">78</td></tr><tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">사진 2</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">리가토니 알라 소렌티나</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">40</td></tr><tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">사진 3</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">로즈메리 &amp; 치즈 플리어파트 브레드</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">28</td></tr><tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>합계</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>메뉴판 가격 합계(산수) — 실제 결제 금액 아님</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;"><b>146</b></td></tr></tbody></table></div></div>
+
+<p style="margin:12px 0;">그렇다면 왜 음식 점수가 5점이 아니라 3.5점일까요. 이 접시들은 정갈하고, 양도 넉넉하고, 사진이 잘 나오는 플레이팅을 갖췄습니다. 다만 <b>방이 너무 좋아서 음식이 조연처럼 느껴진 방문</b>이었습니다. 3.5점은 '평균보다 확실히 위, 하지만 그 접시 하나 때문에 다시 찾아갈 정도는 아님'에 가까운 솔직한 점수입니다. 분위기가 아니라 음식만 보고 이 집을 고른다면 기대치를 '괜찮음' 정도로 맞춰 두시면 좋고, 초록빛 방에서 천천히 점심을 보내고 싶다면 아주 만족스러울 겁니다.</p>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">3. 서비스·웨이팅·주차 — 평일이라 더 편했던 것들</h2>
+
+<ul style="margin:14px 0;padding-left:22px;line-height:1.85;font-size:15px;">
+<li style="margin:8px 0;"><b>서비스: 친절했습니다.</b> 기분 좋게 식사를 마칠 수 있었습니다.</li>
+<li style="margin:8px 0;"><b>웨이팅: 평일이라 없었습니다.</b> 월요일 점심에 방문했고, 대기 없이 바로 자리에 안내받았습니다. 주말 웨이팅은 경험해 보지 못해 단정하지 않겠습니다 — 단체나 주말, 크리스마스 세트를 원한다면 전화(+60 12-623 3175)로 미리 문의하는 편이 안전합니다.</li>
+<li style="margin:8px 0;"><b>주차: 가까이 있어서 편했습니다.</b> 식당 근처에 주차할 곳이 가까워서, 차로 와도 부담이 없었습니다. KLCC에서 차로 약 27분 걸린다는 점을 생각하면 이 주차 편의가 체감 거리를 확 줄여 줍니다.</li>
+</ul>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">4. 찾아가는 길 — KLCC에서</h2>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;">
+<tbody>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">이동 수단</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">소요 시간</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">경로</th>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">자동차 / 그랩</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">약 27분</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">9.2km, 톨도로 이용 (2026-12-21 Google Maps)</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">대중교통</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">약 32분</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">푸트라자야 라인 퍼시아란 KLCC → 켄토멘 (7정거장), 하차 후 도보</td>
+</tr>
+</tbody></table></div>
+
+<p style="margin:12px 0;">주소는 <b>P-09, Taman Bukit Bambu, Off Lebuhraya Duta–Ulu Kelang (DUKE), Taman Bamboo, 51200 Kuala Lumpur</b>입니다. 길이 조금 헷갈릴 수 있으니 출발 전에 구글 지도 핀을 미리 찍어 두세요.</p>
+<ul style="margin:14px 0;padding-left:22px;line-height:1.85;font-size:15px;">
+<li style="margin:6px 0;">구글 지도: <a href="https://maps.google.com/?cid=15640643937077842907" style="color:#11795c;text-decoration:underline;">https://maps.google.com/?cid=15640643937077842907</a></li>
+<li style="margin:6px 0;">짧은 링크: <a href="https://maps.app.goo.gl/sit411AbMS7gic5o6?g_st=akt" style="color:#11795c;text-decoration:underline;">https://maps.app.goo.gl/sit411AbMS7gic5o6?g_st=akt</a></li>
+</ul>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">5. 크리스마스 시즌에 간다면 (2026 크리스마스 스페셜 메뉴)</h2>
+
+<p style="margin:12px 0;">방문 시점(2026년 12월) 기준으로 뱀부힐스 공식 홈페이지에 올라와 있는 크리스마스 스페셜 다이닝 메뉴는 아래와 같습니다. (공식 PDF, 2026-12-21 확인)</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;">
+<tbody>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">구분</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">메뉴</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:right;color:#0b4f3f;font-size:14px;">가격 (RM)</th>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">스타터</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">스위트 포테이토 시나몬 수프</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">20</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">스타터</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">로즈메리 &amp; 치즈 플리어파트 브레드</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">28</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">메인</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">로스트 터키 위드 오렌지 크랜베리 &amp; 기블릿 소스</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">78</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">메인</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">허니 글레이즈드 연어</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">78</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">메인 (2인용)</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">크랜베리 브레이즈드 비프 립스</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">188</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">디저트</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">화이트 초콜릿 &amp; 크랜베리 브레드 푸딩</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">25</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">디저트</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">페퍼민트 초콜릿 무스</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">28</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">홀리데이 음료</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">블랙 포레스트 모카 (핫 / 아이스)</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">20 / 22</td>
+</tr>
+<tr>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">홀리데이 음료</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">스모어스 핫초코 (핫 / 아이스)</td>
+<td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;text-align:right;">20 / 22</td>
+</tr>
+</tbody></table></div>
+
+<p style="margin:12px 0;">큰 상을 위한 세트도 있습니다. <b>쉐어링 피스트 세트 RM850부터</b>, <b>통 로스트 터키 RM780(단품) / RM1,000(세트)</b>, <b>페스티벌 패밀리 세트 RM1,500</b>(터키 + 통 연어) 등이고, 통 터키는 8~10인용에 48시간 전 예약이 필요합니다. 별도로 <b>페스티벌 세트 메뉴(RM98 nett/인)</b>도 있습니다(수프 또는 샐러드 + 메인 + 브레드 푸딩). 메뉴는 시즌 한정이고 날짜에 따라 달라질 수 있으니, 가기 전에 +60 12-623 3175로 확인하시는 게 좋습니다.</p>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">6. 이런 분께 맞고, 이런 분께는 아쉬운 곳</h2>
+
+<p style="margin:12px 0;"><b>이런 분께 추천</b></p>
+<ul style="margin:14px 0;padding-left:22px;line-height:1.85;font-size:15px;">
+<li style="margin:6px 0;">식당 분위기와 사진을 중요하게 여기는 분</li>
+<li style="margin:6px 0;">평일 점심에 조용히 오래 앉아 있고 싶은 분</li>
+<li style="margin:6px 0;">차로 이동하는데 주차 편한 곳을 찾는 분</li>
+<li style="margin:6px 0;">12월 크리스마스 시즌 메뉴를 분위기 있게 즐기고 싶은 분</li>
+</ul>
+
+<p style="margin:12px 0;"><b>아쉬울 수 있는 점</b></p>
+<ul style="margin:14px 0;padding-left:22px;line-height:1.85;font-size:15px;">
+<li style="margin:6px 0;">음식 자체가 목적이라면 3.5점 — '맛집'보다 '분위기 좋은 곳'으로 기억될 가능성이 큽니다</li>
+<li style="margin:6px 0;">주말 웨이팅은 경험해 보지 못해 장담할 수 없습니다 (평일 방문 기준 후기)</li>
+<li style="margin:6px 0;">영수증이 없어 정확한 결제 총액은 이 글에서 확인해 드릴 수 없습니다</li>
+<li style="margin:6px 0;">크리스마스 메뉴·세트는 시즌 한정이라 방문 전 전화 확인이 필요합니다</li>
+</ul>
+
+<h2 style="font-size:21px;line-height:1.45;color:#0b4f3f;margin:32px 0 12px;">7. 총평</h2>
+
+<div style="background:#f2f9f5;border:1px solid #d6e8df;border-left:4px solid #11795c;border-radius:8px;padding:16px 18px;margin:20px 0;"><p style="margin:0;font-size:16px;color:#0b4f3f;"><b>보타니카+코 뱀부힐스는 5점짜리 방에 3.5점짜리 주방이 있는 곳입니다.</b> 그리고 이 집은 자기가 무엇을 파는지 정확히 알고 있습니다. 평일 점심에 가서, 가까운 주차장에 차를 대고, 계절 메뉴 한두 접시를 시켜 천천히 창밖 초록을 보다 오면 — 그 몇 시간은 분명 값어치가 있습니다.</p></div>
+
+<p style="margin:12px 0;">다시 가겠냐고 묻는다면, 네. <b>분위기만으로도 다시 갈 의사가 있습니다.</b></p>
+
+<hr style="border:none;border-top:1px solid #e6e6e6;margin:28px 0;" />
+<p style="margin:12px 0;"><i>확인 기준일 2026년 12월 21일 · 근거: Google Maps 장소 정보(평점 4.5점·리뷰 3,342개·영업시간), Botanica+Co 공식 홈페이지 뱀부힐스 메뉴 PDF(2026-12-21 확인) · 가격은 RM 기준·6% SST 포함이며, 시즌 메뉴는 변경될 수 있으므로 방문 전 전화(+60 12-623 3175)로 확인하세요.</i></p>
+
+</div>
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <a href="../../">← 원고 게시판 목록으로</a> · 내부 작업용 · 검색엔진 노출 차단(robots.txt · noindex, nofollow)
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg); };
+    var fail = function () {
+      if (legacyCopy(text)) { done(); }
+      else { toast('복사가 막혔어요. 값을 직접 드래그해 복사해 주세요.'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  /* 개별 값 복사 버튼 */
+  var buttons = document.querySelectorAll('.copy-btn');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.getAttribute('data-copy-text');
+      if (text === null) text = (target.textContent || '').trim();
+      copyText(text, '복사됨!');
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.classList.add('copied');
+      btn.textContent = '복사됨 ✓';
+      setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label');
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+  });
+
+  /* 본문(글+사진) 전체 복사 */
+  var bodyBtn = document.getElementById('copy-body-btn');
+  var bodyEl = document.getElementById('article-body');
+
+  function flashBodyBtn() {
+    if (!bodyBtn.getAttribute('data-label')) bodyBtn.setAttribute('data-label', bodyBtn.textContent);
+    bodyBtn.classList.add('copied');
+    bodyBtn.textContent = '✓ 복사됨! 이제 스마트에디터에 붙여넣으세요';
+    setTimeout(function () {
+      bodyBtn.textContent = bodyBtn.getAttribute('data-label');
+      bodyBtn.classList.remove('copied');
+    }, 2800);
+  }
+
+  function clipboardHtmlCopy(html, plain) {
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      try {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    }
+    return Promise.reject(new Error('unsupported'));
+  }
+
+  bodyBtn.addEventListener('click', function () {
+    if (!bodyEl) return;
+    var sel = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(bodyEl);
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+
+    if (ok) {
+      toast('본문(글+사진) 전체 복사 완료! 스마트에디터에 붙여넣으세요.');
+      flashBodyBtn();
+      return;
+    }
+
+    clipboardHtmlCopy(bodyEl.innerHTML, bodyEl.innerText).then(function () {
+      toast('본문(글+사진) 전체 복사 완료! 스마트에디터에 붙여넣으세요.');
+      flashBodyBtn();
+    }, function () {
+      toast('자동 복사가 막혔어요. 아래 본문을 직접 드래그해 복사해 주세요.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
