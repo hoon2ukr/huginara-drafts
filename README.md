@@ -6,6 +6,7 @@
 - 게시판: https://hoon2ukr.github.io/huginara-drafts/
 - 원고 1: https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-21-botanica/
 - 원고 2: https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-21-ai-survival-kit/
+- 원고 3: https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/
 - 검색엔진 노출 차단: 루트 `robots.txt`(`Disallow: /`) + 모든 HTML `<head>`의 `<meta name="robots" content="noindex, nofollow">`
 
 ## 폴더 구조

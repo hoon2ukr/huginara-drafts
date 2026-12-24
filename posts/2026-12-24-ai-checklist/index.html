@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>발행 대기 원고 · AI 시대, 최악을 가정하고 해두면 손해 없는 생활 대비 체크리스트 28가지 | 후기나라 원고 게시판</title>
+<style>
+  :root {
+    --green-900: #0b4f3f;
+    --green-700: #11795c;
+    --green-50: #f2f9f5;
+    --line: #d9e7e0;
+    --ink: #1d2b27;
+    --sub: #5a6b65;
+    --bg: #f4f8f6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 18px 0 8px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .back-link {
+    color: var(--green-700);
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .board-name { font-size: 12.5px; color: var(--sub); }
+
+  /* ── 발행 도구 (복사 대상에서 제외) ───────────────────────────── */
+  .tools {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px 22px;
+    margin: 8px 0 18px;
+    box-shadow: 0 1px 2px rgba(11, 79, 63, 0.04), 0 6px 18px rgba(11, 79, 63, 0.04);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .tools h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--green-900);
+    letter-spacing: -0.01em;
+  }
+  .tools .tools-desc { margin: 0 0 10px; font-size: 13px; color: var(--sub); }
+
+  .steps {
+    margin: 0 0 6px;
+    padding: 10px 14px 10px 32px;
+    background: var(--green-50);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #34473f;
+  }
+  .steps li { margin: 2px 0; }
+  .steps b { color: var(--green-900); }
+
+  .tool { padding: 13px 0; border-bottom: 1px solid #edf4f0; }
+  .tool:last-of-type { border-bottom: none; }
+  .tool-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .label { font-size: 13px; font-weight: 700; color: var(--green-700); }
+  .label .badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #dcefe6;
+    color: var(--green-900);
+    font-size: 11.5px;
+    vertical-align: 1px;
+  }
+  .label .muted { font-weight: 400; color: var(--sub); }
+  .value { font-size: 15px; line-height: 1.65; color: var(--ink); }
+  .value.title-main { font-size: 16px; font-weight: 700; color: var(--green-900); }
+
+  .copy-btn {
+    flex: none;
+    padding: 6px 13px;
+    border: 1px solid #b9d7ca;
+    border-radius: 8px;
+    background: var(--green-50);
+    color: var(--green-900);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .copy-btn:hover { background: #dcefe6; }
+  .copy-btn.copied {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: #ffffff;
+  }
+  .copy-btn:focus-visible, .primary-btn:focus-visible { outline: 3px solid #86c9ae; outline-offset: 2px; }
+
+  .value.hashtags { line-height: 1.4; }
+  .value.hashtags .chip {
+    display: inline-block;
+    margin: 3px 4px 3px 0;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--green-50);
+    color: var(--green-900);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .action { margin-top: 4px; padding-top: 14px; border-top: 1px dashed #cfe0d8; }
+  .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green-700);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .primary-btn:hover { background: var(--green-900); }
+  .primary-btn.copied { background: #0b4f3f; }
+  .action-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--sub); }
+
+  /* ── 본문 복사 영역 ─────────────────────────────────────────── */
+  .sheet-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin: 0 2px 8px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .sheet-label b { font-size: 15px; color: var(--green-900); }
+  .sheet-label span { font-size: 12.5px; color: var(--sub); }
+
+  .sheet {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 26px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 2px rgba(11, 79, 63, 0.04), 0 6px 18px rgba(11, 79, 63, 0.04);
+  }
+  #article-body img { max-width: 100%; height: auto; }
+  #article-body a { word-break: break-all; }
+
+  .page-foot {
+    padding: 4px 0 28px;
+    font-size: 12.5px;
+    color: #6b7d76;
+  }
+  .page-foot a { color: var(--green-700); text-decoration: none; font-weight: 700; }
+  .page-foot a:hover { text-decoration: underline; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: rgba(11, 79, 63, 0.95);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 600px) {
+    .tools { padding: 16px 14px 16px; }
+    .sheet { padding: 18px 14px 18px; border-radius: 14px; }
+    .primary-btn { font-size: 15.5px; padding: 14px 14px; }
+    .value.title-main { font-size: 15.5px; }
+    .steps { padding: 10px 12px 10px 28px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="page-head">
+    <a class="back-link" href="../../">← 원고 게시판 목록</a>
+    <span class="board-name">후기나라 발행 대기 원고 · 2026-12-24 (목)</span>
+  </header>
+
+  <section class="tools" aria-label="발행 정보와 복사 도구">
+    <h2>발행 정보 · 복사 도구</h2>
+    <p class="tools-desc">이 영역은 드래그해도 복사되지 않습니다. 아래 복사 버튼으로 필요한 값만 복사하세요.</p>
+
+    <ol class="steps">
+      <li><b>권장 제목</b>을 복사해 네이버 블로그 <b>제목 칸</b>에 붙여넣습니다.</li>
+      <li><b>📋 본문(글+사진) 전체 복사</b> 버튼을 누르고 스마트에디터 <b>본문</b>에 붙여넣습니다. (사진 7장 포함)</li>
+      <li><b>해시태그 14개</b>를 복사해 <b>태그 칸</b>에 붙여넣습니다.</li>
+    </ol>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">권장 제목 <span class="badge">후보 1</span></span>
+        <button type="button" class="copy-btn" data-copy-target="title-1">복사</button>
+      </div>
+      <div class="value title-main" id="title-1">AI 시대, 최악을 가정하고 해두면 손해 없는 생활 대비 체크리스트 28가지</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">후보 제목 2</span>
+        <button type="button" class="copy-btn" data-copy-target="title-2">복사</button>
+      </div>
+      <div class="value" id="title-2">최악의 경우를 상상해도 무섭지 않게｜AI 시대 생활 대비 체크리스트 (돈·일·사기·기록·서비스 중단·사람)</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">후보 제목 3</span>
+        <button type="button" class="copy-btn" data-copy-target="title-3">복사</button>
+      </div>
+      <div class="value" id="title-3">AI 사기는 이미 일어나고 있습니다｜이번 주에 할 수 있는 28가지 생활 대비 체크리스트</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">권장 카테고리</span>
+        <button type="button" class="copy-btn" data-copy-target="category">복사</button>
+      </div>
+      <div class="value" id="category">내돈내산 생활·AI·테크 리뷰</div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">해시태그 14개</span>
+        <button type="button" class="copy-btn" data-copy-target="hashtags">복사</button>
+      </div>
+      <div class="value hashtags" id="hashtags" data-copy-text="#AI시대 #생활대비 #체크리스트 #AI사기 #딥페이크 #보이스피싱 #비상자금 #계정보안 #재난대비 #비상용품 #가정안전 #위기대비 #생활정보 #후기나라">
+        <span class="chip">#AI시대</span>
+        <span class="chip">#생활대비</span>
+        <span class="chip">#체크리스트</span>
+        <span class="chip">#AI사기</span>
+        <span class="chip">#딥페이크</span>
+        <span class="chip">#보이스피싱</span>
+        <span class="chip">#비상자금</span>
+        <span class="chip">#계정보안</span>
+        <span class="chip">#재난대비</span>
+        <span class="chip">#비상용품</span>
+        <span class="chip">#가정안전</span>
+        <span class="chip">#위기대비</span>
+        <span class="chip">#생활정보</span>
+        <span class="chip">#후기나라</span>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-head">
+        <span class="label">메타 설명 <span class="muted">(네이버 검색 소개글용)</span></span>
+        <button type="button" class="copy-btn" data-copy-target="meta-desc">복사</button>
+      </div>
+      <div class="value" id="meta-desc">AI 시대에 최악을 가정해도 손해 없는 생활 대비 28가지를 정리했습니다. 가족 암구호·2단계 인증·비상자금·오프라인 사본·비상용품·관계까지, 이번 주에 할 수 있는 것부터 안내합니다.</div>
+    </div>
+
+    <div class="action">
+      <button type="button" id="copy-body-btn" class="primary-btn">📋 본문(글+사진) 전체 복사</button>
+      <p class="action-hint">제목·안내 박스·본문·표 3개·사진 7장(표지 1 + 인포그래픽 3 + 실사 3)이 한 번에 복사됩니다. 사진은 게시판 서버 주소(절대 URL)로 들어 있어 스마트에디터에 붙여넣을 때 그대로 따라옵니다. 직접 마우스로 드래그해서 복사해도 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="sheet-label">
+    <b>본문 복사 영역</b>
+    <span>여기를 직접 드래그해 복사하거나, 위의 “본문 전체 복사” 버튼을 누르세요.</span>
+  </div>
+
+  <main class="sheet">
+    <article id="article-body">
+<div style="max-width:780px;margin:0 auto;font-family:'Apple SD Gothic Neo','맑은 고딕','Noto Sans KR',sans-serif;color:#222222;font-size:16px;line-height:1.9;">
+
+<!-- 사진 1: 표지 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/cover_ko_1200x675.jpg" alt="책상에 앉아 노트에 체크리스트를 적는 사람의 손과 커피, 노트북, 태블릿" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ AI 시대, 최악을 가정해도 손해 없는 생활 대비 체크리스트</i></p>
+
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">요즘 AI 뉴스를 보면 불안해지는 경우가 많습니다. 일자리가 바뀐다거나, 딥페이크 사기가 늘어난다거나, 사이버 공격으로 서비스가 멈출 수 있다는 이야기가 매주 나옵니다. 저도 최근 AI 동향을 조사하면서 "가장 나쁜 경우를 가정하면 무엇을 준비하는 게 좋을까?"를 AI와 함께 정리해 봤습니다. 같이 보면 좋을 것 같아 공유합니다.</p>
+
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">정리하다 보니, 막상 남는 것은 거창한 생존 장비가 아니라 아주 평범한 것들이었습니다. 비상자금, 계정 보안, 가족끼리 정한 약속, 그리고 사람과의 관계. 어떤 위기에도 쓸모 있는 준비를 AI 시대에 맞게 추려 본 <b>28개 항목, 6개 영역</b>입니다.</p>
+
+<div style="background:#fbf8ef;border:1px solid #e8ddbf;border-left:4px solid #b45309;border-radius:8px;padding:16px 18px;margin:22px 0;">
+<p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#7a3b05;"><b>먼저 말씀드릴 점 — 확률 대신 "틀려도 손해 없는 것"부터</b></p>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3a3324;">
+<li style="margin:4px 0;">최악의 경우가 실제로 얼마나 일어날지에 대한 신뢰할 만한 확률은 찾지 못했습니다. 조사에 쓴 자료도 대부분 뉴스와 블로그 같은 2차 자료입니다.</li>
+<li style="margin:4px 0;">그래서 확률을 믿고 준비하는 대신, <b>시나리오가 틀려도 손해가 없는 것부터</b> 하는 방식으로 골랐습니다.</li>
+<li style="margin:4px 0;">아래 내용은 정답이 아니라 참고용 정리입니다. 재무 항목은 일반 원칙만 적었고, 구체적인 상품이나 투자는 전문가와 상의하시기 바랍니다.</li>
+</ul>
+</div>
+
+<div style="background:#f2f9f5;border:1px solid #d6e8df;border-left:4px solid #11795c;border-radius:8px;padding:16px 18px;margin:22px 0;">
+<p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#0b4f3f;"><b>한눈에 보는 결론</b></p>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#1f2a26;">
+<li style="margin:4px 0;"><b>총 28개 항목, 6개 영역</b> — 돈 5 · 일과 커리어 4 · 사기·딥페이크·신원 6 · 디지털 자산과 기록 3 · 서비스 중단 대비 5 · 사람과 건강 5.</li>
+<li style="margin:4px 0;"><b>가장 먼저, 가장 현실적인 것은 사기·딥페이크·신원</b>입니다. AI 사기는 미래가 아니라 이미 일어나고 있습니다.</li>
+<li style="margin:4px 0;"><b>이번 주 3가지</b> — 가족 암구호 정하기 / 이메일·은행 계정 2단계 인증 점검 / 부모님께 AI 사기 설명.</li>
+<li style="margin:4px 0;"><b>이번 달 4가지</b> — 중요 문서 오프라인 사본 / 비상자금이 몇 개월치인지 계산 / 이력서 갱신 / 종이 비상 연락표.</li>
+<li style="margin:4px 0;"><b>3개월 안 4가지</b> — 비상용품과 소액 현금 / 고정지출 점검 / 체류·비자 확인 / 업무 외 소득 가능성 탐색.</li>
+<li style="margin:4px 0;"><b>계속</b> — 가족·친구 관계, 운동과 건강검진, 한 달에 한 번 점검.</li>
+<li style="margin:4px 0;"><b>하지 않는 것 4가지</b> — 공포에 근거한 큰 결정, 벙커·장기 비축, 예언자 말 그대로 믿기, 막을 수 없는 일에 죄책감.</li>
+<li style="margin:4px 0;">시간이 없다면 아래 <b>1번 우선순위 로드맵</b>부터 보셔도 좋습니다.</li>
+</ul>
+</div>
+
+<p style="margin:22px 0 8px;font-size:16px;line-height:1.7;color:#0b4f3f;"><b>이 글의 순서</b></p>
+<ol style="margin:0 0 10px;padding-left:24px;font-size:15px;line-height:1.85;color:#33433b;">
+<li>이번 주에 한다면 — 우선순위 로드맵</li>
+<li>6개 영역, 28개 항목 한눈에 보기</li>
+<li>돈 — 소득이 끊겨도 버틸 수 있는 것 (5)</li>
+<li>일과 커리어 — 회사 밖에서 통하는 것 (4)</li>
+<li>사기·딥페이크·신원 — 가장 먼저, 가장 현실적 (6)</li>
+<li>디지털 자산과 기록 — 한 곳에 다 맡기지 않기 (3)</li>
+<li>서비스 중단 대비 — 며칠 버틸 수 있으면 충분 (5)</li>
+<li>사람과 건강 — 가장 강조하고 싶은 부분 (5)</li>
+<li>마음 — 한 달에 한 번이면 충분합니다</li>
+<li>하지 않는 것 — 공포로 결정하지 않기</li>
+<li>마지막으로 — 평범한 것들이 가장 큰 효과</li>
+<li>참고 자료와 고지</li>
+</ol>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">1. 이번 주에 한다면 — 우선순위 로드맵</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">28개를 한꺼번에 할 필요 없습니다. <b>비용이 작고 효과가 큰 순서</b>대로 4단계로 나눴습니다. 맨 윗줄이 이번 주에 끝낼 수 있는 것, 그다음이 이번 달, 3개월 안, 그리고 계속 이어가는 것들입니다. 다 못 해도 괜찮습니다. 한 줄이라도 해두면 그만큼 손해 볼 일이 줄어듭니다.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;margin:0;">
+<thead>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:13%;white-space:nowrap;">단계</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">이 단계에서 할 일</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:29%;">왜 여기인가</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>이번 주</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가족 암구호 정하기 · 이메일·은행 2단계 인증 점검 · 부모님께 AI 사기 설명</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">돈도 시간도 거의 들지 않으면서 효과가 가장 큼</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>이번 달</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">중요 문서 오프라인 사본 · 비상자금 몇 개월치인지 계산 · 이력서 갱신 · 종이 비상 연락표</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">반나절이면 끝나고, 위기가 왔을 때는 시간이 없어 못 하는 일</td></tr>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>3개월 안</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">비상용품과 소액 현금 · 고정지출 점검 · 체류·비자 확인 · 업무 외 소득 가능성 탐색</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">준비에 조금 더 걸리지만 버팀목이 됨</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>계속</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가족·친구 관계 · 운동과 건강검진 · 한 달에 한 번 점검</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가장 효과가 크지만 꾸준함이 필요한 일</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 사진 2: 우선순위 로드맵 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/info_01_priority_roadmap_ko.png" alt="우선순위 로드맵: 이번 주, 이번 달, 3개월 안, 계속 단계별 체크리스트" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ 비용은 작게, 효과는 크게 — 이번 주 → 이번 달 → 3개월 안 → 계속</i></p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">2. 6개 영역, 28개 항목 한눈에 보기</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">28개 항목은 성격이 비슷한 것끼리 6개 영역으로 묶었습니다. 괄호 안 숫자는 그 영역의 항목 수입니다. 합계는 <b>5 + 4 + 6 + 3 + 5 + 5 = 28개</b>입니다.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;margin:0;">
+<thead>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:20%;">영역</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:9%;white-space:nowrap;">항목 수</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">주요 내용</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:16%;">우선순위</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>돈</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">5</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">비상자금, 고정지출·대출, 소득원 분산, AI 투자 신중, 구독 정리</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">이번 달 ~ 3개월 안</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>일과 커리어</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">4</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">회사 밖 자산, 체류·비자, 이력서·포트폴리오, 두 번째 수입</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">이번 달 ~ 3개월 안</td></tr>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>사기·딥페이크·신원</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">6</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">가족 암구호, 다른 경로 재확인, 부모님께 안내, 계정 보안, SNS, 계좌 알림·한도</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">이번 주 (1순위)</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>디지털 자산과 기록</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">3</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">오프라인 사본, 종이 비상 연락표, 사고·사후 접근 방법</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">이번 달</td></tr>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>서비스 중단 대비</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">5</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">물·식량·상비약, 소액 현금, 결제 수단, 장비, 만날 장소</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">3개월 안</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>사람과 건강</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">5</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">관계, 몸 관리, AI 없이 하는 일, 가족과 대화, 사고력</td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">계속</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 사진 3: 6대 영역 28개 한눈에 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/info_02_6pillars_overview_ko.png" alt="6개 영역 28개 항목 한눈에 보기: 돈, 일과 커리어, 사기·딥페이크·신원, 디지털 자산과 기록, 서비스 중단 대비, 사람과 건강" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ 6개 영역 28개 항목과 하지 않는 것 4가지</i></p>
+
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">여기서부터는 영역별로 하나씩 풀어 놓은 체크리스트입니다. 항목 제목 앞의 □는 종이에 출력해 체크하거나, 메모장에 옮겨 하나씩 지워 보실 때 쓰시라고 붙였습니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">3. 돈 — 소득이 끊겨도 버틸 수 있는 것 (5)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">소득이 끊기는 것이 가장 큰 위험입니다. 돈 항목은 대부분 "새로 벌기"보다 <b>"이미 가진 것에서 버틸 여유를 만들기"</b>입니다. 재무 항목은 일반 원칙만 적었고, 구체적인 상품이나 투자는 전문가와 상의하시기 바랍니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 비상자금을 늘립니다 — 목표는 생활비 6~12개월분</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">비상자금을 늘립니다. 소득이 끊기는 것이 가장 큰 위험이므로 <b>생활비 6~12개월분</b>을 바로 쓸 수 있는 형태로 두는 것이 목표입니다. 이미 있다면 몇 개월치인지부터 계산해 보세요. "약 9개월치"처럼 숫자로 알고 있는 자금이, 막연히 "조금 있다"고 믿는 자금보다 위기 때 훨씬 든든합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 고정지출과 대출을 점검합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">소득이 흔들릴 때는 <b>큰 고정지출과 변동금리 대출</b>이 가장 위험합니다. 매달 나가는 고정지출을 한 줄로 적어 보면 의외로 줄일 수 있는 항목이 보입니다. 그리고 새 빚을 지는 큰 결정은 지금 미룰 이유가 충분합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 소득원과 자산이 한 곳에 몰려 있는지 확인합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">회사 하나, 나라 하나, 통화 하나, 자산 종류 하나 — 전부 걸려 있으면 취약합니다. 어디에 얼마나 모여 있는지 적어 보기만 해도 구조가 보입니다. 분산 방법은 전문가와 상의할 영역이라 여기서는 다루지 않습니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> AI 열풍에 올라타는 투자는 신중하게 봅니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">반대로 AI 때문에 시장이 급락하는 것도 가능한 시나리오입니다. 위로 갈 때도, 아래로 갈 때도 어느 한쪽에 크게 걸지 않는 것이 기본 입장입니다. "확실하다"고 말하는 사람이 있을 때가 특히 조심할 때입니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 쓰지 않는 구독과 지출 구조를 정리합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">당장은 사소해 보여도 위기에 유연성을 줍니다. 이번 달 카드 명세서에서 정기결제만 골라 보세요. 한 달에 몇 천 원이 아껴지는 것보다, "줄일 수 있는 것"이 손에 잡히는 게 더 큰 소득입니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">4. 일과 커리어 — 회사 밖에서 통하는 것 (4)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">회사가 갑자기 사라졌을 때 가장 먼저 확인하게 되는 것은 <b>"내가 가지고 나갈 수 있는 것"</b>입니다. 지금 회사 안에서만 통하는 것을 밖에서도 통하게 바꿔 두는 일입니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 회사 밖에서 통하는 자산을 만듭니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">사내 노하우가 아니라 <b>이력, 인맥, 시장 해석 능력, 외국어, 현지 네트워크</b>처럼 이직할 때 가져갈 수 있는 것입니다. 지금 하는 일 중 "다음 회사에서도 설명할 수 있는 성과"가 무엇인지 한 문장으로 적어 보세요.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 체류와 비자가 고용에 묶여 있는지 확인합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">해외에서 일하고 있다면, 직장을 잃었을 때 현지에 얼마나 머물 수 있는지, 귀국 준비에 시간이 얼마나 걸리는지 미리 알아두세요. 규정은 사람마다 다르므로 <b>반드시 직접 확인</b>하셔야 합니다. 이 글은 일반적인 확인 항목만 안내합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 이력서와 포트폴리오를 지금 갱신합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">위기 때는 쓸 시간이 없고, 반나절이면 끝납니다. 지난 1년의 성과 세 가지만 적어도 지금의 이력서는 그대로 남겨 둘 이유가 없어집니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 소득이 하나뿐이라면, 작은 두 번째 수입의 가능성을 탐색합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">부업을 하라는 말이 아니라 <b>가능성만 열어두라는 뜻</b>입니다. 좋아하는 것, 잘하는 것, 시간이 조금 드는 것 중 하나만 적어 두세요.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">5. 사기·딥페이크·신원 — 가장 먼저, 가장 현실적 (6)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">AI 사기는 이미 일어나고 있어서 우선순위가 가장 높습니다. 다른 항목들은 "최악을 가정"하는 것이지만, 이 영역은 <b>"이미 벌어지고 있는 일"</b>에 대비하는 것입니다. 이번 주에 시간을 10분만 들여도 대부분 해둘 수 있습니다.</p>
+
+<!-- 사진 4: 스마트폰 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/photo_01_phone_1200x800.jpg" alt="한 손에 쥔 스마트폰" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ 목소리도 영상통화도 위조될 수 있는 시대, 확인 규칙이 먼저입니다. (사진: Dennis Cortés / Unsplash, CC0)</i></p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 가족끼리 비밀 암구호를 정합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">목소리나 영상통화도 위조될 수 있으니, <b>돈이나 개인정보를 요구하는 연락에는 정해둔 단어로 확인</b>합니다. 부모님, 배우자, 자녀에게 꼭 설명해 두세요. 누구나 외우기 쉬운 엉뚱한 단어가 좋고, "정답은 가족 단체방에만 적는다"는 규칙도 함께 정해 두면 좋습니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 돈 요청은 다른 경로로 다시 확인하는 규칙을 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">상사, 가족, 은행이 급하게 송금이나 인증번호를 요구하면 <b>끊고, 직접 아는 번호로 다시 걸어 확인</b>합니다. 규칙은 간단해야 지킬 수 있습니다. "급하다고 하면 일단 끊는다."</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 부모님께 특히 알려드립니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">보이스피싱과 가족 사칭은 고령층에 집중됩니다. 말로 한 번 설명하고 끝내지 말고 <b>실제 사례를 보여드리는 편이 낫습니다</b>. 뉴스에 나온 사례 한두 개를 같이 보면서 "이런 전화가 오면 나한테 먼저 전화하세요"라고 말씀드려 보세요.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 계정 보안을 강화합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">비밀번호 관리자를 쓰고 같은 비밀번호를 재사용하지 않습니다. 문자(SMS) 인증보다 <b>인증 앱, 패스키, 보안키</b>를 우선합니다. 은행, 이메일, 클라우드부터 적용하세요. 이메일이 뚫리면 나머지가 연쇄로 뚫립니다. 오늘은 이메일과 은행 앱의 2단계 인증만 확인해도 충분합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> SNS에 올리는 정보를 줄입니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">목소리, 얼굴, 가족 관계, 일정이 딥페이크와 표적 사기의 재료가 됩니다. 여행 전 "며칠 비운다"는 글, 가족 이름과 학교가 그대로 드러나는 사진은 특히 피하세요.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 금융 계좌에 알림과 한도를 설정해 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">입출금 알림과 1회 이체 한도를 걸어 두면 이상 거래를 빨리 알아차릴 수 있습니다.</p>
+
+<!-- 사진 5: 사기 방어 6단계 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/info_03_scam_defense_ko.png" alt="AI 사기·딥페이크·신원 방어 6단계 카드: 가족 암구호, 다른 경로 재확인, 부모님께 알리기, 계정 보안 강화, SNS 정보 줄이기, 계좌 알림·한도" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ AI 사기는 이미 일어나고 있습니다 — 이번 주에 할 수 있는 방어 6단계</i></p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">6. 디지털 자산과 기록 — 한 곳에 다 맡기지 않기 (3)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">핵심은 <b>한 클라우드나 한 회사에 전부 맡기지 않는 것</b>입니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 중요한 것은 오프라인 사본을 따로 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">신분증, 여권, 계약서, 사진, 가족 연락처, 금융 계좌 목록을 <b>외장 저장장치나 인쇄물로 한 벌</b> 보관합니다. 사본을 만들 때는 잠긴 파일의 비밀번호도 안전한 곳에 함께 보관해 두세요.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 종이로 된 간단한 비상 연락표를 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">휴대폰이 없어도 연락할 수 있어야 합니다. 가족 연락처 다섯 줄, 자주 가는 병원, 보험사 번호 정도면 충분합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 사고나 사후에 대한 준비도 같이 합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">계정 목록과 접근 방법을 가족이 알 수 있게 남겨 두는 것은 AI와 상관없이 필요한 일입니다. 다만 비밀번호를 그대로 적기보다는, <b>어떤 계정이 있고 어디에 보관했는지</b>를 알려 주는 정도가 안전합니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">7. 서비스 중단 대비 — 며칠 버틸 수 있으면 충분 (5)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">대형 재난 대비와 같습니다. 극단적일 필요는 없고 <b>며칠 버틸 수 있으면 됩니다</b>.</p>
+
+<!-- 사진 6: 빈 매대 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/photo_02_shelves_1200x800.jpg" alt="비어 가는 슈퍼마켓 매대" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ 공급이 흔들리면 매대가 먼저 비어 갑니다. (사진: Maksym Kozlenko / Wikimedia Commons, CC BY-SA 4.0)</i></p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 3일~1주일치 물, 식량, 상비약을 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">복용 중인 약은 여유분을 확보하세요. 물은 1인당 하루 3~4리터를 기준으로 잡으면 계산하기 쉽습니다. (미국 연방재난관리청 FEMA의 Ready.gov 기준은 1인당 하루 약 3.8리터, 최소 3일분입니다.) 4인 가족이 7일 버티려면 물만 84~112리터가 필요합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 소액의 현금을 보관합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">카드 결제와 ATM이 멈출 때를 대비한 것입니다. 해외에 살고 있다면 현지 통화와 소액의 달러 정도면 됩니다. 작은 지폐 위주로 두면 좋습니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 결제 수단을 여러 개 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">카드 한 종류, 앱 하나에만 의존하지 않습니다. 다른 은행 카드 한 장, 현금 조금, 그리고 가족 중 한 명이 다른 결제 수단을 갖고 있으면 충분합니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 보조배터리, 손전등, 오프라인 지도, 라디오를 챙깁니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">휴대폰이 꺼졌을 때를 생각해 보세요. 오프라인 지도는 미리 내려 받아 두어야 의미가 있습니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 통신이 끊겼을 때를 가정해 가족이 만날 장소와 연락 방법을 정해 둡니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">집 근처 한 곳, 도시 밖 한 곳이면 충분합니다. "부모님은 ○○역 1번 출구, 아이는 학교" 같은 식으로 가족 모두가 같은 장소를 말할 수 있어야 합니다.</p>
+
+<div style="background:#f2f9f5;border:1px solid #d6e8df;border-left:4px solid #11795c;border-radius:8px;padding:14px 18px;margin:22px 0;">
+<p style="margin:0;font-size:15px;line-height:1.8;color:#1f2a26;"><b>이 정도면 충분하다고 봅니다.</b> 벙커나 장기 비축은 비용 대비 효과가 낮고, 오히려 삶을 불안으로 채웁니다.</p>
+</div>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">8. 사람과 건강 — 가장 강조하고 싶은 부분 (5)</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">가장 강조하고 싶은 부분입니다. 모든 시나리오에서 가장 효과가 큰 대비는 결국 <b>사람</b>입니다.</p>
+
+<!-- 사진 7: 해변의 두 사람 -->
+<p style="text-align:center;margin:0;"><img src="https://hoon2ukr.github.io/huginara-drafts/posts/2026-12-24-ai-checklist/photo_03_friends_1200x800.jpg" alt="해변을 나란히 걷는 두 사람을 위에서 내려다본 사진" style="width:100%;max-width:780px;height:auto;border-radius:8px;border:0;"></p>
+<p style="text-align:center;margin:6px 0 26px;color:#7b8a84;font-size:13px;line-height:1.55;"><i>▲ 위기 때 가장 먼저 기댈 수 있는 것은 사람입니다. (사진: Richard Nolan / Unsplash, CC0)</i></p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 가족, 친구, 지역 공동체와의 관계를 넓힙니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">위기 때 가장 먼저 기댈 수 있는 것은 사람입니다. 모든 시나리오에서 가장 효과가 큰 대비라고 생각합니다. 오늘 연락하지 않은 사람에게 안부 문자를 하나 보내는 것도 이 항목의 일부입니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 몸을 관리합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">건강검진, 운동, 수면은 AI 시나리오와 상관없이 이득이고, 위기 때 버티는 체력이 됩니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> AI 없이도 할 수 있는 일을 하나 이상 유지합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">손으로 하는 취미, 운동, 요리, 수리처럼 AI가 대신해 주지 않아도 즐거운 일입니다. 직업 정체성이 흔들릴 때 중심이 되어 줍니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 가족과 이 주제로 이야기해 봅니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">겁을 주려는 게 아니라 같은 정보를 나누려는 것입니다. 최악의 경우에 가족이 서로 다른 판단을 하지 않도록 기준을 맞춰 둡니다. 이 글을 가족에게 그대로 보여 주셔도 좋습니다.</p>
+
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;"><span style="color:#11795c;">□</span> 사고력을 AI에만 맡기지 않습니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">글쓰기, 계산, 길 찾기 같은 기본 능력을 일부러 쓰는 시간을 둡니다. 도구가 사라지거나 틀릴 때 스스로 알아챌 수 있어야 합니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">9. 마음 — 한 달에 한 번이면 충분합니다</h2>
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;">이 주제를 매일 들여다보지 않습니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">한 달에 한 번 점검하면 충분합니다. 매일 뉴스를 따라가면 정보가 아니라 불안만 늘어납니다.</p>
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;">통제할 수 있는 것과 없는 것을 나눕니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">비상자금, 계정 보안, 관계는 내가 통제할 수 있습니다. AI 개발사의 결정이나 규제, AI가 인간 통제를 벗어나는 시나리오는 그럴 수 없습니다. 에너지는 <b>앞쪽에만</b> 씁니다.</p>
+<h3 style="font-size:18px;line-height:1.5;color:#0b4f3f;margin:28px 0 8px;">불안이 일상을 해치면 전문가와 상의합니다</h3>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">부끄러운 일이 아닙니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">10. 하지 않는 것 — 공포로 결정하지 않기</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">체크리스트만큼 중요한 것이 <b>"하지 않는 것"</b>입니다.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;margin:0;">
+<thead>
+<tr>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;width:44%;">하지 않는 것</th>
+<th style="border:1px solid #d6e8df;background:#eef7f2;padding:10px;text-align:left;color:#0b4f3f;font-size:14px;">이유</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>공포에 근거해 큰 재산이나 인생 결정을 바꾸지 않습니다</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">퇴사, 전 재산 이동, 이민, 이주 같은 결정은 이 정도 조사만으로 내릴 근거가 부족합니다.</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>극단적인 대비(벙커, 장기 비축)는 하지 않습니다</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">비용이 크고 효과가 불확실합니다.</td></tr>
+<tr><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>특정 예언자의 말을 그대로 믿지 않습니다</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">파국을 말하는 쪽도 낙관을 말하는 쪽도 AI 업계 인사가 많습니다.</td></tr>
+<tr style="background:#fafcfb;"><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;"><b>개인이 막을 수 없는 일에 죄책감이나 무력감을 갖지 않습니다</b></td><td style="border:1px solid #e2ece7;padding:10px;vertical-align:top;font-size:14px;">에너지는 내가 바꿀 수 있는 것에 쓰는 편이 낫습니다.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">11. 마지막으로 — 평범한 것들이 가장 큰 효과</h2>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">가장 나쁜 경우를 상상하면 준비할 게 거창해 보이지만, 실제로 효과가 큰 것은 <b>비상자금, 계정 보안, 가족 간 약속, 사람과의 관계</b>처럼 평범한 것들입니다. 어떤 위기에도 쓸모 있는 준비를 AI 시대에 맞게 추린 목록이라고 보시면 됩니다.</p>
+<p style="margin:12px 0;font-size:16px;line-height:1.9;color:#222222;">28개를 다 하지 않아도 괜찮습니다. 오늘은 이 중 <b>딱 하나만</b> 해보시는 건 어떨까요. 가족 단체방에 "우리 집 암구호 하나 정하자"고 보내는 것만으로도 이 체크리스트의 첫 줄은 끝난 셈입니다.</p>
+
+<h2 style="font-size:22px;line-height:1.45;color:#0b4f3f;margin:40px 0 14px;padding:0 0 10px;border-bottom:2px solid #d6e8df;letter-spacing:-0.2px;">12. 참고 자료와 고지</h2>
+<ul style="margin:14px 0;padding-left:22px;font-size:15px;line-height:1.85;color:#222222;">
+<li style="margin:5px 0;">이 글은 2026년 12월 24일 기준으로 작성한 참고용 정리입니다.</li>
+<li style="margin:5px 0;">최악의 경우가 실제로 일어날 확률에 대한 신뢰할 만한 통계를 제시하지 않습니다. 조사에 쓴 자료 대부분은 뉴스와 블로그 같은 2차 자료이며, 이 글은 어떤 기관의 공식 지침도 아닙니다.</li>
+<li style="margin:5px 0;">재무·투자·비자·체류에 관한 내용은 일반적인 원칙만 다룹니다. 구체적인 상품, 투자, 신청은 반드시 전문가나 해당 기관에 직접 확인하시기 바랍니다.</li>
+<li style="margin:5px 0;">물 섭취 기준(1인당 하루 약 3.8리터, 최소 3일분)은 미국 연방재난관리청(FEMA) Ready.gov의 비상용품 안내를 참고했습니다.</li>
+<li style="margin:5px 0;">함께 보면 좋은 글: 「AI 시대 생존 키트 준비법｜정전·사이버 공격·자연재해에 대비하는 7일 비상용품 총정리」(2026년 12월) — 비상용품 목록을 더 자세히 다룬 글입니다.</li>
+<li style="margin:5px 0;">이 글의 판단과 우선순위는 작성자의 의견이며, 특정 상품이나 투자를 권유하지 않습니다. 이 글에는 제휴 링크가 없습니다.</li>
+<li style="margin:5px 0;">사진 출처 — 표지: Thought Catalog / Unsplash (CC0) · 스마트폰: Dennis Cortés / Unsplash (CC0) · 빈 매대: Maksym Kozlenko / Wikimedia Commons (CC BY-SA 4.0) · 해변의 두 사람: Richard Nolan / Unsplash (CC0). 사진은 크롭·축소해 사용했습니다.</li>
+</ul>
+
+<hr style="border:none;border-top:1px solid #e6e6e6;margin:30px 0;">
+<p style="margin:12px 0;font-size:15px;line-height:1.9;color:#11795c;word-break:break-word;">#AI시대 #생활대비 #체크리스트 #AI사기 #딥페이크 #보이스피싱 #비상자금 #계정보안 #재난대비 #비상용품 #가정안전 #위기대비 #생활정보 #후기나라</p>
+
+</div>
+    </article>
+  </main>
+
+  <footer class="page-foot">
+    <a href="../../">← 원고 게시판 목록으로</a> · 내부 작업용 · 검색엔진 노출 차단(robots.txt · noindex, nofollow)
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg); };
+    var fail = function () {
+      if (legacyCopy(text)) { done(); }
+      else { toast('복사가 막혔어요. 값을 직접 드래그해 복사해 주세요.'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  /* 개별 값 복사 버튼 */
+  var buttons = document.querySelectorAll('.copy-btn');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.getAttribute('data-copy-text');
+      if (text === null) text = (target.textContent || '').trim();
+      copyText(text, '복사됨!');
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.classList.add('copied');
+      btn.textContent = '복사됨 ✓';
+      setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label');
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+  });
+
+  /* 본문(글+사진) 전체 복사 */
+  var bodyBtn = document.getElementById('copy-body-btn');
+  var bodyEl = document.getElementById('article-body');
+
+  function flashBodyBtn() {
+    if (!bodyBtn.getAttribute('data-label')) bodyBtn.setAttribute('data-label', bodyBtn.textContent);
+    bodyBtn.classList.add('copied');
+    bodyBtn.textContent = '✓ 복사됨! 이제 스마트에디터에 붙여넣으세요';
+    setTimeout(function () {
+      bodyBtn.textContent = bodyBtn.getAttribute('data-label');
+      bodyBtn.classList.remove('copied');
+    }, 2800);
+  }
+
+  function clipboardHtmlCopy(html, plain) {
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      try {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    }
+    return Promise.reject(new Error('unsupported'));
+  }
+
+  bodyBtn.addEventListener('click', function () {
+    if (!bodyEl) return;
+    var sel = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(bodyEl);
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+
+    if (ok) {
+      toast('본문(글+사진) 전체 복사 완료! 스마트에디터에 붙여넣으세요.');
+      flashBodyBtn();
+      return;
+    }
+
+    clipboardHtmlCopy(bodyEl.innerHTML, bodyEl.innerText).then(function () {
+      toast('본문(글+사진) 전체 복사 완료! 스마트에디터에 붙여넣으세요.');
+      flashBodyBtn();
+    }, function () {
+      toast('자동 복사가 막혔어요. 아래 본문을 직접 드래그해 복사해 주세요.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
