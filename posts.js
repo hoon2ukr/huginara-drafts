@@ -17,6 +17,15 @@
  */
 window.HUGINARA_POSTS = [
   {
+    date: "2026-12-26",
+    title: "쿠알라룸푸르 태국 음식점 추천 | 라마 5세(Rama V Fine Thai Cuisine) 6인 방문 후기·RM552 영수증·주차·예약 총정리 (2026)",
+    category: "몰디브·동남아 여행 후기",
+    photos: 5,
+    status: "발행 대기",
+    summary: "쿠알라룸푸르 Jalan U-Thant의 태국 정원 레스토랑 라마 5세(Rama V)를 6명이 다녀온 기록. 파인애플 볶음밥·팟타이·라임칠리 농어찜 등 주문 내역과 RM552.15 영수증, 주차·영업시간·예약 방법까지 정리했습니다.",
+    href: "posts/2026-12-26-rama-v/"
+  },
+  {
     date: "2026-12-24",
     title: "AI 시대, 최악을 가정하고 해두면 손해 없는 생활 대비 체크리스트 28가지",
     category: "내돈내산 생활·AI·테크 리뷰",
